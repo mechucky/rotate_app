@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask 画像回転デモ</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .image-container {
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ccc;
+        }
+        #myImage {
+            width: 200px;
+            transition: transform 0.05s linear;
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+        #counter {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>ぐるぐるまっぷ</h2>
+
+    <div class="image-container">
+        <img id="myImage" src="{{ url_for('static', filename='images/tochigi.png') }}" alt="回転画像">
+    </div>
+
+    <div>
+        <button id="toggleBtn" onclick="toggleRotate()">スタート</button>
+    </div>
+
+    <div id="counter">回転数: 0</div>
+
+    <script>
+    let angle = 0;
+    let rotating = false;
+    let speed = 5; // 回転速度（度/フレーム）
+    let rotations = 0; // 回転数カウント
+
+    function rotate() {
+        if (!rotating) return;
+        angle += speed;
+
+        // 360度を超えたか判定して回転数をカウント
+        if (Math.floor(angle / 360) > rotations) {
+            rotations++;
+            document.getElementById("counter").textContent = `回転数: ${rotations}`;
+        }
+
+        document.getElementById("myImage").style.transform = `rotate(${angle}deg)`;
+        requestAnimationFrame(rotate);
+    }
+
+    function toggleRotate() {
+        rotating = !rotating;
+        const btn = document.getElementById("toggleBtn");
+
+        if (rotating) {
+            btn.textContent = "ストップ";
+            rotate();
+        } else {
+            btn.textContent = "スタート";
+        }
+    }
+</script>
+
+</body>
+</html>
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask 画像回転デモ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .rotate {
+            width: 200px;
+            transition: transform 0.05s linear;
+        }
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h2>スタート・ストップ付き回転デモ</h2>
+    <img id="myImage" src="{{ url_for('static', filename='images/sample.jpg') }}" alt="回転画像" class="rotate">
+
+    <div>
+        <button onclick="start()">スタート</button>
+        <button onclick="stop()">ストップ</button>
+    </div>
+
+    <script>
+        let angle = 0;
+        let rotating = false;
+        let speed = 5; // 回転速度（度/フレーム）
+
+        function rotate() {
+            if (!rotating) return;
+            angle += speed;
+            document.getElementById("myImage").style.transform = `rotate(${angle}deg)`;
+            requestAnimationFrame(rotate);
+        }
+
+        function start() {
+            if (!rotating) {
+                rotating = true;
+                rotate();
+            }
+        }
+
+        function stop() {
+            rotating = false;
+        }
+    </script>
+</body>
+</html> -->
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask 画像回転デモ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h2>高速で回転する画像</h2>
+    <img src="{{ url_for('static', filename='images/image_0.jpg') }}" alt="回転画像" class="rotate">
+</body>
+</html> -->

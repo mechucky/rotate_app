@@ -1,0 +1,4 @@
+.rotate {
+    width: 200px;
+    transition: transform 0.05s linear;
+}
